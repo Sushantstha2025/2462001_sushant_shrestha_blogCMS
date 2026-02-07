@@ -2,7 +2,7 @@
 require_once '../config/db.php';
 require_once '../includes/functions.php';
 
-// 1. Session Check
+// 1. Check sessions
 if (!isset($_SESSION['admin_id'])) {
     header("Location: login.php");
     exit();
@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $target = "../assets/uploads/" . $new_image_name;
         
         if (move_uploaded_file($_FILES['image']['tmp_name'], $target)) {
-            // Delete old image ONLY if it's not the placeholder
+            // Delete old image ONLY if it's not the placeholder/default image
             if (
                 $post['image_path'] &&
                 $post['image_path'] !== 'default.jpg' &&

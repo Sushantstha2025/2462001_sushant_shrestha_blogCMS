@@ -5,14 +5,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const loadMoreContainer = document.getElementById("load-more-container");
 
   let offset = 5; // Starting offset (since index.php shows first 5)
-  const limit = 5; // Should match the limit in your PHP
+  const limit = 5; // Matching the limit of the Php file to show the amount of posts 
 
   // 1. Live Search Logic
   if (searchInput) {
     searchInput.addEventListener("input", function () {
       let query = this.value;
 
-      // Hide load more button while searching to prevent confusion
+      // Hide load more button 
       if (loadMoreContainer) {
         loadMoreContainer.style.display = query.length > 0 ? "none" : "block";
       }
@@ -44,8 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
           const trimmedData = data.trim();
 
           if (trimmedData === "END_OF_DATA") {
-            // This is where the magic happens!
-            // We change the BUTTON, not the post list.
+            // change the button to no posts if none contains
             loadMoreBtn.innerText = "No more posts";
             loadMoreBtn.disabled = true;
             loadMoreBtn.style.opacity = "0.5";

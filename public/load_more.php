@@ -17,7 +17,7 @@ $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $stmt->execute();
 $posts = $stmt->fetchAll();
 
-// IMPORTANT: Only echo HTML if there are ACTUALLY posts
+// (importnant) Only echo HTML if there are ACTUALLY posts
 if(count($posts) > 0){
     foreach ($posts as $post) {
         ?>
