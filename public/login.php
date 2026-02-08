@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $user = $_POST['username'];
-    $pass = $_POST['password']; // User input
+    $pass = $_POST['password']; 
 
     // password_verify compares the raw $pass to the $admin['password'] hash
     $stmt = $pdo->prepare("SELECT * FROM admins WHERE username = ?");
@@ -21,9 +21,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $admin = $stmt->fetch();
 
     if ($admin) {
-        // DEBUG: Uncomment the line below to see if the hash from DB matches what you expect
-        // die("DB Hash: " . $admin['password']); 
-
         if (password_verify($pass, $admin['password'])) {
             $_SESSION['admin_id'] = $admin['id'];
             $_SESSION['username'] = $admin['username'];

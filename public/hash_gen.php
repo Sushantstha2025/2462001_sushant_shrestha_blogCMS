@@ -1,4 +1,4 @@
 <?php
-// This generates a fresh hash specifically for your server
+// just for generating the hash
 echo password_hash('password123', PASSWORD_BCRYPT);
 ?>

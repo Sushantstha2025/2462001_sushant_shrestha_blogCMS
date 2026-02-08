@@ -3,7 +3,7 @@ require_once '../config/db.php';
 require_once '../includes/functions.php';
 include '../includes/header.php';
 
-// We keep this PHP search logic as a "fallback" in case JS is disabled
+// if js is disabled by some websites, this is a fallback code
 $search = $_GET['search'] ?? '';
 
 if ($search) {
@@ -36,7 +36,6 @@ if ($search) {
     </button>
 </div>
 
-<!-- UPDATED SECTION STARTS HERE -->
 <div id="post-list">
     <?php if ($stmt->rowCount() > 0):
         while ($row = $stmt->fetch()): ?>
@@ -66,10 +65,8 @@ if ($search) {
         <?php endwhile;
     else: ?>
     <?php endif; ?>
-</div>
-<!-- UPDATED SECTION ENDS HERE -->
 
-<div id="load-more-container" style="text-align: center; margin: 20px; <?= $search ? 'display:none;' : '' ?>">
+</div> <div id="load-more-container" style="text-align: center; margin: 40px 0; <?= $search ? 'display:none;' : '' ?>">
     <button id="load-more-btn">Load More Posts</button>
 </div>
 

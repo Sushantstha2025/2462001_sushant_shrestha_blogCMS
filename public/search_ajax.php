@@ -8,7 +8,7 @@ $stmt = $pdo->prepare("SELECT posts.*, admins.username FROM posts
                        JOIN admins ON posts.admin_id = admins.id 
                        WHERE posts.title LIKE ? 
                        ORDER BY posts.created_at DESC");
-$stmt->execute(['%' . $q . '%']);
+$stmt->execute(['%' . $q . '%']);  // partial matching
 $results = $stmt->fetchAll();
 
 if($results) {

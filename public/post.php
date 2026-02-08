@@ -10,7 +10,7 @@ if (!$id) {
     exit();
 }
 
-// Fetch the full post
+// Fetch the full post from the database
 $stmt = $pdo->prepare("SELECT posts.*, admins.username 
                        FROM posts 
                        JOIN admins ON posts.admin_id = admins.id 
